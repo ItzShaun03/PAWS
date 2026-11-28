@@ -44,16 +44,69 @@ h3.sec{font-family:var(--display);font-weight:400;font-size:1.5rem;margin:0 0 12
 .friend{border:3px solid #1d2433;border-radius:18px;text-align:center;padding:8px 4px 8px;color:#1d2433;font-weight:800;box-shadow:4px 4px 0 var(--shadow)}
 .friend svg{display:block;width:100%;max-width:92px;height:auto;margin:0 auto 2px}
 .friend:nth-child(1){background:#8fd3f4}.friend:nth-child(2){background:var(--lilac)}.friend:nth-child(3){background:#ffc46b}.friend:nth-child(4){background:var(--mint)}
-.buy{background:var(--paper);border:3px solid var(--ink);border-radius:24px;padding:26px;box-shadow:9px 9px 0 var(--shadow);position:sticky;top:16px}
-.buy h2{font-family:var(--display);font-weight:400;font-size:1.9rem;margin:0 0 4px}
-.buy p{margin:0 0 18px;color:var(--muted);font-weight:500}
-.slot{border:3px dashed var(--ink);border-radius:16px;padding:22px 14px;min-height:96px;display:grid;place-items:center;text-align:center;font-weight:700;background:var(--field)}
-.slot form{margin:0}
-.secure{margin:14px 0 0;text-align:center;font-size:.85rem;color:var(--muted);font-weight:700}
-@media (max-width:880px){.grid{grid-template-columns:minmax(0,1fr);gap:34px}.buy{position:static}}
-@media (max-width:460px){.buy{padding:18px}.friends{gap:8px}.friend{font-size:.85rem}.sign{font-size:1.05rem}}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:42px 1fr;gap:14px;counter-increment:s;align-items:start}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:3px solid #1d2433;font-family:var(--display);font-size:1.2rem;color:#1d2433;box-shadow:3px 3px 0 var(--shadow)}
+.steps li:nth-child(1)::before{background:var(--sun)}.steps li:nth-child(2)::before{background:var(--pink)}.steps li:nth-child(3)::before{background:var(--mint)}
+.steps strong{display:block;font-size:1.05rem}.steps span{color:var(--muted)}
+/* booking card */
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:24px;padding:26px;box-shadow:9px 9px 0 var(--shadow);position:sticky;top:16px}
+.card h2{font-family:var(--display);font-weight:400;font-size:1.9rem;margin:0 0 2px}
+.card .sub{margin:0 0 18px;color:var(--muted);font-weight:500}
+label,.lab{display:block;font-weight:800;font-size:.88rem;margin:0 0 5px}
+input[type=text],input[type=email],input[type=date]{width:100%;font:inherit;font-weight:500;color:var(--ink);background:var(--field);border:3px solid var(--ink);border-radius:12px;padding:10px 12px;min-height:48px}
+input:focus-visible,button:focus-visible,.seg input:focus-visible+label{outline:4px solid var(--sun);outline-offset:2px}
+.field{margin-bottom:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.counters{display:grid;gap:10px;margin:2px 0 16px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:3px solid var(--ink);border-radius:14px;padding:6px 8px 6px 14px;background:var(--field)}
+.row .who b{display:block;line-height:1.2}.row .who small{color:var(--muted);font-weight:500}
+.ctl{display:flex;align-items:center;gap:8px;flex:none}
+.ctl button{width:40px;height:40px;border-radius:50%;border:3px solid #1d2433;font:400 1.4rem var(--display);cursor:pointer;line-height:1;color:#1d2433;box-shadow:2px 2px 0 var(--shadow)}
+.ctl button:active{transform:translate(2px,2px);box-shadow:none}
+.ctl button[data-d="-1"]{background:#fff}.ctl button[data-d="1"]{background:var(--sun)}
+.ctl output{min-width:26px;text-align:center;font:400 1.4rem var(--display)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{margin:0;text-align:center;padding:10px;border:3px solid var(--ink);border-radius:12px;cursor:pointer;font-weight:800;background:var(--field)}
+.seg input:checked+label{background:var(--grass);color:#fff;box-shadow:3px 3px 0 var(--shadow)}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:3px dashed var(--ink);padding-top:14px}
+.total span{font-weight:800}.total b{font:400 2.3rem var(--display)}
+.break{margin:0 0 16px;color:var(--muted);font-weight:500;font-size:.9rem;min-height:1.3em}
+.go{width:100%;border:3px solid #1d2433;border-radius:16px;background:var(--barn);color:var(--on-barn);font:400 1.35rem var(--display);padding:14px;cursor:pointer;min-height:58px;box-shadow:5px 5px 0 var(--shadow)}
+.go:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--shadow)}.go[disabled]{opacity:.75;cursor:progress}
+.secure{margin:12px 0 0;text-align:center;font-size:.85rem;color:var(--muted);font-weight:700}
+.err{background:#ffe1dc;color:#7a1608;border:3px solid #7a1608;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-weight:700;font-size:.95rem}
+.err ul{margin:4px 0 0;padding-left:18px}
+.demo{background:var(--sun);color:#1d2433;border:3px solid #1d2433;border-radius:12px;padding:8px 12px;margin-bottom:14px;font-weight:700;font-size:.88rem}
+/* ticket */
+.ticket{position:sticky;top:16px;filter:drop-shadow(9px 9px 0 var(--shadow))}
+.ticket .shape{background:var(--sun);color:#1d2433;border:3px solid #1d2433;border-radius:22px;overflow:hidden;position:relative}
+.ticket .shape::before,.ticket .shape::after{content:"";position:absolute;top:150px;width:30px;height:30px;border-radius:50%;background:var(--sky);border:3px solid #1d2433}
+.ticket .shape::before{left:-18px}.ticket .shape::after{right:-18px}
+.ticket .top{background:var(--barn);color:#fff;padding:20px 24px 16px;height:168px;border-bottom:3px dashed #1d2433}
+.ticket .top small{font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.ticket .top h2{font:400 2rem/1.05 var(--display);margin:6px 0 10px}
+.paid{display:inline-block;background:#fff;color:var(--grass);border:3px solid #1d2433;border-radius:8px;padding:2px 10px;font:400 1.1rem var(--display);transform:rotate(-3deg)}
+.ticket .bot{padding:20px 24px 22px;display:grid;gap:10px}
+.tid{font:400 1.55rem var(--display);text-align:center;background:#fff;border:3px solid #1d2433;border-radius:12px;padding:10px;letter-spacing:.03em;overflow-wrap:anywhere}
+.kv{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid rgba(29,36,51,.25);padding-bottom:6px}
+.kv span{font-weight:700;opacity:.75}.kv b{text-align:right;overflow-wrap:anywhere}
+.small{font-size:.88rem;font-weight:500;margin:0}
+.ghost{width:100%;background:#fff;border:3px solid #1d2433;color:#1d2433;font:800 1rem var(--body);border-radius:12px;padding:11px;cursor:pointer;box-shadow:3px 3px 0 #1d2433}
+.quick{margin-top:34px;background:var(--pink);color:#1d2433;border:3px solid #1d2433;border-radius:20px;padding:18px 20px;box-shadow:5px 5px 0 var(--shadow)}
+.quick h3{font:400 1.45rem var(--display);margin:0 0 4px}.quick p{margin:0 0 12px;font-weight:600;font-size:.95rem}
+.quick .slot{background:#fff;border:3px dashed #1d2433;border-radius:14px;padding:14px;min-height:64px;display:grid;place-items:center;text-align:center;font-weight:700}
+.quick form{margin:0;display:flex;justify-content:center}
+@media (max-width:880px){.grid{grid-template-columns:minmax(0,1fr);gap:34px}.card,.ticket{position:static}}
+@media (max-width:460px){.two{grid-template-columns:1fr}.card{padding:18px}.friends{gap:8px}.friend{font-size:.85rem}.sign{font-size:1.05rem}}
+@media (prefers-reduced-motion:no-preference){.card,.ticket{animation:pop .35s ease both}@keyframes pop{from{transform:translateY(10px);opacity:.01}to{transform:none;opacity:1}}}
+.linkbtn{display:block;text-align:center;text-decoration:none;margin-bottom:12px}
+.steps2{background:var(--field);border:3px solid var(--ink);border-radius:14px;padding:12px 16px;margin-bottom:16px}
+.steps2 p{margin:6px 0}.steps2 ul{margin:4px 0 8px;padding-left:20px}
+.ghost{width:100%;background:transparent;border:3px solid var(--ink);color:var(--ink);font:800 1rem var(--body);border-radius:12px;padding:11px;cursor:pointer}
+input[type=tel]{width:100%;font:inherit;font-weight:500;color:var(--ink);background:var(--field);border:3px solid var(--ink);border-radius:12px;padding:10px 12px;min-height:48px}
+input[type=tel]:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
 </style>
-
 
 <div class="awning" aria-hidden="true"></div>
 <div class="wrap">
@@ -62,13 +115,13 @@ h3.sec{font-family:var(--display);font-weight:400;font-size:1.5rem;margin:0 0 12
       <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="#fff" stroke="#1d2433" stroke-width="3"/><path d="M19 22 Q14 8 25 6" fill="none" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M41 22 Q46 8 35 6" fill="none" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><rect x="17" y="18" width="26" height="32" rx="13" fill="#f6ead2" stroke="#1d2433" stroke-width="3"/><circle cx="25" cy="32" r="2.4" fill="#1d2433"/><circle cx="35" cy="32" r="2.4" fill="#1d2433"/><ellipse cx="30" cy="42" rx="7" ry="5" fill="#f3b9a0" stroke="#1d2433" stroke-width="2.5"/></svg>
       <span id="zooName">Happy Paws Petting Zoo</span>
     </div>
-    <span class="tag">Tickets</span>
+    <span class="tag">Book online</span>
   </header>
 
   <main class="grid">
     <section>
       <h1>Come pet the <span class="hl">animals.</span></h1>
-      <p class="lead">Pay with UPI or card and your ticket lands in your inbox.</p>
+      <p class="lead">Tell us who is coming, pay with UPI or card, and your ticket lands in your inbox.</p>
       <div class="prices" aria-label="Ticket prices">
         <div class="price"><b>₹250</b><span>Adult</span></div>
         <div class="price"><b>₹150</b><span>Child, 3 to 12</span></div>
@@ -86,32 +139,101 @@ h3.sec{font-family:var(--display);font-weight:400;font-size:1.5rem;margin:0 0 12
 
     </section>
 
-    <section class="buy" aria-live="polite">
-      <h2>Buy tickets</h2>
-      <p>Choose your tickets in the payment form. Your ticket is emailed to you after payment.</p>
-      <div class="slot" id="buySlot"></div>
-      <p class="secure">Secure payment by Razorpay · UPI · Cards · Netbanking</p>
-    </section>
+    <section id="panel" aria-live="polite"></section>
   </main>
 </div>
 
 <script>
-/* ============ SETTINGS ============ */
+/* ================== SETTINGS: change these ================== */
 const CONFIG = {
-  PAYMENT_BUTTON_ID: 'pl_U5Tdg4aRslGm3I',   // your Razorpay Payment Button id
-  DEMO: false                               // true = show a placeholder instead of the real button
+  N8N_BASE_URL: 'https://seeking-column-steering-joseph.trycloudflare.com',   // your n8n address, no slash at the end
+  PAY_URL: 'https://rzp.io/rzp/L0sCrJ1',                                         // your Razorpay payment page
+  PRICES: { adult: 250, child: 150, infant: 20, feedBucket: 50 },
+  MAX_VISITORS: 20,
+  DEMO: false   // true = no network call (for the preview)
 };
-/* ================================== */
-const slot = document.getElementById('buySlot');
-if (CONFIG.DEMO) {
-  slot.textContent = 'Your Razorpay Payment Button appears here on the live site.';
-} else {
-  const form = document.createElement('form');
-  const sc = document.createElement('script');
-  sc.src = 'https://checkout.razorpay.com/v1/payment-button.js';
-  sc.async = true;
-  sc.setAttribute('data-payment_button_id', CONFIG.PAYMENT_BUTTON_ID);
-  form.appendChild(sc);
-  slot.appendChild(form);
+/* ============================================================ */
+const BOOKING_URL = CONFIG.N8N_BASE_URL + '/webhook/petting-zoo-razorpay';
+const $ = (s, r = document) => r.querySelector(s);
+const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const state = { adults: 2, children: 0, infants: 0, feedBuckets: 0 };
+const visitors = () => state.adults + state.children + state.infants;
+const total = () => { const p = CONFIG.PRICES; return state.adults * p.adult + state.children * p.child + state.infants * p.infant + state.feedBuckets * p.feedBucket; };
+const todayIST = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+
+function renderForm(p = {}) {
+  $('#panel').innerHTML = `
+  <form class="card" id="f" novalidate>
+    <h2>Your details</h2>
+    <p class="sub">We need these to make and email your ticket.</p>
+    ${CONFIG.DEMO ? '<div class="demo">Preview mode: nothing is sent.</div>' : ''}
+    <div id="errs"></div>
+    <div class="field"><label for="name">Full name</label><input type="text" id="name" autocomplete="name" placeholder="Aarav Sharma" value="${esc(p.name || '')}"></div>
+    <div class="two">
+      <div class="field"><label for="email">Email</label><input type="email" id="email" autocomplete="email" placeholder="you@example.com" value="${esc(p.email || '')}"></div>
+      <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="98765 43210" value="${esc(p.phone || '')}"></div>
+    </div>
+    <div class="field"><label for="date">Visit date</label><input type="date" id="date" min="${todayIST()}" value="${esc(p.date || '')}"></div>
+    <div class="counters">
+      ${[['adults', 'Adults', inr(CONFIG.PRICES.adult) + ' each'], ['children', 'Children', inr(CONFIG.PRICES.child) + ' each, ages 3 to 12'], ['infants', 'Under 3', inr(CONFIG.PRICES.infant) + ' each'], ['feedBuckets', 'Feed buckets', inr(CONFIG.PRICES.feedBucket) + ' each']].map(([k, t, sub]) => `
+      <div class="row"><div class="who"><b>${t}</b><small>${sub}</small></div>
+        <div class="ctl"><button type="button" data-k="${k}" data-d="-1" aria-label="Fewer ${t}">−</button><output id="o-${k}">${state[k]}</output><button type="button" data-k="${k}" data-d="1" aria-label="More ${t}">+</button></div></div>`).join('')}
+    </div>
+    <div class="lab">Send my ticket as</div>
+    <div class="seg" role="radiogroup" aria-label="Ticket format">
+      <input type="radio" name="format" id="fpdf" value="pdf" checked><label for="fpdf">PDF</label>
+      <input type="radio" name="format" id="fjpeg" value="jpeg"><label for="fjpeg">JPEG</label>
+    </div>
+    <div class="total"><span>Total</span><b id="total"></b></div>
+    <button class="go" id="go" type="submit">Buy now</button>
+  </form>`;
+  upd();
+  $('#f').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, v = state[k] + Number(b.dataset.d);
+    if (v < (k === 'adults' ? 1 : 0)) return;
+    if (visitors() - state[k] + v > CONFIG.MAX_VISITORS) return;
+    state[k] = v; $('#o-' + k).textContent = v; upd();
+  });
+  $('#f').addEventListener('submit', submit);
 }
+function upd() { $('#total').textContent = inr(total()); }
+function showErrors(list) { $('#errs').innerHTML = list.length ? `<div class="err" role="alert">Please fix this:<ul>${list.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>` : ''; }
+const cap = x => x.charAt(0).toUpperCase() + x.slice(1) + (/[.!]$/.test(x) ? '' : '.');
+
+async function submit(e) {
+  e.preventDefault();
+  const name = $('#name').value.trim(), email = $('#email').value.trim(), phone = $('#phone').value.trim(), date = $('#date').value, errs = [];
+  if (!name) errs.push('Enter your name.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errs.push('Enter a valid email address.');
+  if (phone.replace(/\D/g, '').length < 10) errs.push('Enter a 10 digit phone number.');
+  if (!date) errs.push('Choose a visit date.'); else if (date < todayIST()) errs.push('The visit date cannot be in the past.');
+  showErrors(errs); if (errs.length) return;
+  const body = { name, email, phone, visitDate: date, adults: state.adults, children: state.children, infants: state.infants, feedBuckets: state.feedBuckets, format: document.querySelector('input[name=format]:checked').value };
+  const btn = $('#go'); btn.disabled = true; btn.textContent = 'Saving your details…';
+  if (CONFIG.DEMO) { await new Promise(r => setTimeout(r, 600)); body.total = total(); return renderPay(body); }
+  // Plain form submit: works from any page or file, nothing for the browser to block.
+  // Send details to n8n in the background (POST, cannot be blocked), then open Razorpay.
+  try { await fetch(BOOKING_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) }); } catch (_) {}
+  window.location.href = CONFIG.PAY_URL;
+}
+
+function renderPay(b) {
+  const lines = [['Adult', b.adults], ['Children', b.children], ['Under 3', b.infants], ['Feed Bucket', b.feedBuckets]].filter(x => x[1] > 0);
+  $('#panel').innerHTML = `
+  <div class="card">
+    <h2>Details saved</h2>
+    <p class="sub">One last step: pay on Razorpay's page.</p>
+    <div class="steps2">
+      <p><b>On the payment page, choose exactly:</b></p>
+      <ul>${lines.map(l => `<li>${esc(l[0])}: <b>${l[1]}</b></li>`).join('')}</ul>
+      <p>The total must be <b>${inr(b.total)}</b>, and use this email: <b>${esc(b.email)}</b>. Your ticket is emailed after the payment is confirmed.</p>
+    </div>
+    <a class="go linkbtn" href="${esc(CONFIG.PAY_URL)}" target="_blank" rel="noopener">Pay ${inr(b.total)} on Razorpay</a>
+    <button class="ghost" id="edit" type="button">Change my details</button>
+  </div>`;
+  $('#edit').addEventListener('click', () => renderForm({ name: b.name, email: b.email, phone: b.phone, date: b.visitDate }));
+}
+renderForm();
 </script>

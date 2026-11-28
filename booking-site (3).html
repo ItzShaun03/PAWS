@@ -1,0 +1,117 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy Paws Tickets</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Karla:wght@400;500;700;800&display=swap">
+<style>
+/* Concept: a county-fair ticket booth. Striped awning, flat painted colour, thick ink outlines, hard offset shadows. */
+:root{
+  --ink:#1d2433; --paper:#ffffff; --sky:#c9ecfa; --barn:#e5472f; --sun:#ffbf1f; --grass:#2f9e57; --pink:#ff9db8; --lilac:#b9a7f2; --mint:#9be3c0; --orange:#ff8a3d;
+  --muted:#4d5870; --field:#f2f7fb; --shadow:var(--ink); --on-barn:#ffffff; --on-sun:#1d2433;
+  --display:'Bagel Fat One','Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif; --body:'Karla',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#f3f6ff; --paper:#1b2740; --sky:#0f1a2e; --muted:#a9b6d3; --field:#14203a; --shadow:#000; --on-sun:#1d2433; color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#f3f6ff; --paper:#1b2740; --sky:#0f1a2e; --muted:#a9b6d3; --field:#14203a; --shadow:#000; --on-sun:#1d2433; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:56px}
+/* awning */
+.awning{height:34px;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));
+  background:repeating-linear-gradient(90deg,var(--barn) 0 44px,#fff 44px 88px);position:relative;margin-bottom:26px;border-bottom:3px solid #1d2433}
+.awning::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;
+  background:radial-gradient(circle at 22px 0,var(--barn) 21px,transparent 22px) 0 0/44px 16px,radial-gradient(circle at 22px 0,#fff 21px,transparent 22px) 44px 0/44px 16px;
+  background-repeat:repeat-x;filter:drop-shadow(0 3px 0 #1d2433)}
+.wrap{max-width:1100px;margin:0 auto}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 24px}
+.sign{display:inline-flex;align-items:center;gap:12px;background:var(--sun);color:var(--on-sun);border:3px solid #1d2433;border-radius:16px;padding:6px 18px 6px 8px;box-shadow:5px 5px 0 var(--shadow);transform:rotate(-1.2deg);font-family:var(--display);font-size:1.25rem}
+.sign svg{width:44px;height:44px;flex:none}
+.tag{font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;background:var(--paper);border:3px solid var(--ink);padding:6px 12px;border-radius:99px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:start}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,6vw,4.4rem);line-height:1;margin:0 0 18px;text-wrap:balance}
+h1 .hl{color:var(--barn);position:relative;white-space:nowrap}
+h1 .hl::after{content:"";position:absolute;left:-2%;right:-2%;bottom:-.12em;height:.2em;background:var(--sun);border-radius:99px;z-index:-1;transform:rotate(-1deg)}
+.lead{font-size:1.2rem;max-width:44ch;margin:0 0 28px;font-weight:500}
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 34px}
+.price{border:3px solid #1d2433;border-radius:18px;padding:14px 16px;box-shadow:5px 5px 0 var(--shadow);color:#1d2433}
+.price b{display:block;font-family:var(--display);font-weight:400;font-size:2.1rem;line-height:1.05}
+.price span{font-weight:700;font-size:.92rem}
+.price:nth-child(1){background:var(--sun);transform:rotate(-1.5deg)}.price:nth-child(2){background:var(--pink);transform:rotate(1deg)}
+.price:nth-child(3){background:var(--mint);transform:rotate(.8deg)}.price:nth-child(4){background:var(--lilac);transform:rotate(-1deg)}
+h3.sec{font-family:var(--display);font-weight:400;font-size:1.5rem;margin:0 0 12px}
+.friends{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:34px}
+.friend{border:3px solid #1d2433;border-radius:18px;text-align:center;padding:8px 4px 8px;color:#1d2433;font-weight:800;box-shadow:4px 4px 0 var(--shadow)}
+.friend svg{display:block;width:100%;max-width:92px;height:auto;margin:0 auto 2px}
+.friend:nth-child(1){background:#8fd3f4}.friend:nth-child(2){background:var(--lilac)}.friend:nth-child(3){background:#ffc46b}.friend:nth-child(4){background:var(--mint)}
+.buy{background:var(--paper);border:3px solid var(--ink);border-radius:24px;padding:26px;box-shadow:9px 9px 0 var(--shadow);position:sticky;top:16px}
+.buy h2{font-family:var(--display);font-weight:400;font-size:1.9rem;margin:0 0 4px}
+.buy p{margin:0 0 18px;color:var(--muted);font-weight:500}
+.slot{border:3px dashed var(--ink);border-radius:16px;padding:22px 14px;min-height:96px;display:grid;place-items:center;text-align:center;font-weight:700;background:var(--field)}
+.slot form{margin:0}
+.secure{margin:14px 0 0;text-align:center;font-size:.85rem;color:var(--muted);font-weight:700}
+@media (max-width:880px){.grid{grid-template-columns:minmax(0,1fr);gap:34px}.buy{position:static}}
+@media (max-width:460px){.buy{padding:18px}.friends{gap:8px}.friend{font-size:.85rem}.sign{font-size:1.05rem}}
+</style>
+
+
+<div class="awning" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="top">
+    <div class="sign">
+      <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="#fff" stroke="#1d2433" stroke-width="3"/><path d="M19 22 Q14 8 25 6" fill="none" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M41 22 Q46 8 35 6" fill="none" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><rect x="17" y="18" width="26" height="32" rx="13" fill="#f6ead2" stroke="#1d2433" stroke-width="3"/><circle cx="25" cy="32" r="2.4" fill="#1d2433"/><circle cx="35" cy="32" r="2.4" fill="#1d2433"/><ellipse cx="30" cy="42" rx="7" ry="5" fill="#f3b9a0" stroke="#1d2433" stroke-width="2.5"/></svg>
+      <span id="zooName">Happy Paws Petting Zoo</span>
+    </div>
+    <span class="tag">Tickets</span>
+  </header>
+
+  <main class="grid">
+    <section>
+      <h1>Come pet the <span class="hl">animals.</span></h1>
+      <p class="lead">Pay with UPI or card and your ticket lands in your inbox.</p>
+      <div class="prices" aria-label="Ticket prices">
+        <div class="price"><b>₹250</b><span>Adult</span></div>
+        <div class="price"><b>₹150</b><span>Child, 3 to 12</span></div>
+        <div class="price"><b>₹20</b><span>Under 3</span></div>
+        <div class="price"><b>₹50</b><span>Feed bucket</span></div>
+      </div>
+
+      <h3 class="sec">Meet the friends</h3>
+      <div class="friends" aria-label="Animals you can meet">
+        <div class="friend"><svg viewBox="0 0 120 120" aria-hidden="true" stroke="#1d2433" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M42 40 Q30 14 50 8" fill="none"/><path d="M78 40 Q90 14 70 8" fill="none"/><ellipse cx="27" cy="58" rx="14" ry="8" fill="#e9c79f" transform="rotate(-20 27 58)"/><ellipse cx="93" cy="58" rx="14" ry="8" fill="#e9c79f" transform="rotate(20 93 58)"/><rect x="34" y="34" width="52" height="66" rx="26" fill="#f8efdc"/><circle cx="48" cy="62" r="3.5" fill="#1d2433" stroke="none"/><circle cx="72" cy="62" r="3.5" fill="#1d2433" stroke="none"/><ellipse cx="60" cy="84" rx="14" ry="10" fill="#f0b8a0"/><circle cx="55" cy="84" r="1.8" fill="#1d2433" stroke="none"/><circle cx="65" cy="84" r="1.8" fill="#1d2433" stroke="none"/><path d="M60 98 L55 112 L65 112 Z" fill="#f8efdc"/></svg>Goat</div>
+        <div class="friend"><svg viewBox="0 0 120 120" aria-hidden="true" stroke="#1d2433" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="44" cy="28" rx="10" ry="25" fill="#fff"/><ellipse cx="44" cy="30" rx="4.5" ry="17" fill="#ff9db8" stroke="none"/><ellipse cx="76" cy="28" rx="10" ry="25" fill="#fff" transform="rotate(10 76 28)"/><ellipse cx="76" cy="30" rx="4.5" ry="17" fill="#ff9db8" stroke="none" transform="rotate(10 76 30)"/><circle cx="60" cy="76" r="33" fill="#fff"/><circle cx="48" cy="72" r="3.5" fill="#1d2433" stroke="none"/><circle cx="72" cy="72" r="3.5" fill="#1d2433" stroke="none"/><path d="M54 82 L66 82 L60 90 Z" fill="#ff9db8"/><path d="M60 90 Q55 98 48 94 M60 90 Q65 98 72 94" fill="none"/></svg>Bunny</div>
+        <div class="friend"><svg viewBox="0 0 120 120" aria-hidden="true" stroke="#1d2433" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M54 36 Q50 22 58 26 Q60 14 66 26 Q74 22 68 36" fill="#ffd23f"/><circle cx="60" cy="70" r="36" fill="#ffd23f"/><circle cx="47" cy="64" r="4" fill="#1d2433" stroke="none"/><circle cx="73" cy="64" r="4" fill="#1d2433" stroke="none"/><path d="M52 76 L68 76 L60 88 Z" fill="#ff7a1a"/><path d="M26 74 Q18 86 32 90" fill="#ffc21a"/><path d="M94 74 Q102 86 88 90" fill="#ffc21a"/><path d="M52 106 L52 116 M68 106 L68 116" fill="none" stroke="#ff7a1a"/></svg>Chick</div>
+        <div class="friend"><svg viewBox="0 0 120 120" aria-hidden="true" stroke="#1d2433" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M30 44 L26 18 L54 32 Z" fill="#ff8fb0"/><path d="M90 44 L94 18 L66 32 Z" fill="#ff8fb0"/><circle cx="60" cy="66" r="38" fill="#ffa9c3"/><circle cx="46" cy="58" r="3.6" fill="#1d2433" stroke="none"/><circle cx="74" cy="58" r="3.6" fill="#1d2433" stroke="none"/><ellipse cx="60" cy="78" rx="17" ry="12" fill="#ff8fb0"/><ellipse cx="53" cy="78" rx="2.6" ry="4" fill="#1d2433" stroke="none"/><ellipse cx="67" cy="78" rx="2.6" ry="4" fill="#1d2433" stroke="none"/></svg>Piglet</div>
+      </div>
+
+    </section>
+
+    <section class="buy" aria-live="polite">
+      <h2>Buy tickets</h2>
+      <p>Choose your tickets in the payment form. Your ticket is emailed to you after payment.</p>
+      <div class="slot" id="buySlot"></div>
+      <p class="secure">Secure payment by Razorpay · UPI · Cards · Netbanking</p>
+    </section>
+  </main>
+</div>
+
+<script>
+/* ============ SETTINGS ============ */
+const CONFIG = {
+  PAYMENT_BUTTON_ID: 'pl_U5Tdg4aRslGm3I',   // your Razorpay Payment Button id
+  DEMO: false                               // true = show a placeholder instead of the real button
+};
+/* ================================== */
+const slot = document.getElementById('buySlot');
+if (CONFIG.DEMO) {
+  slot.textContent = 'Your Razorpay Payment Button appears here on the live site.';
+} else {
+  const form = document.createElement('form');
+  const sc = document.createElement('script');
+  sc.src = 'https://checkout.razorpay.com/v1/payment-button.js';
+  sc.async = true;
+  sc.setAttribute('data-payment_button_id', CONFIG.PAYMENT_BUTTON_ID);
+  form.appendChild(sc);
+  slot.appendChild(form);
+}
+</script>
